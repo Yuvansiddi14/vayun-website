@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VAYUN</title>
+
+  <style>
+    /* Basic reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#436c953a;color:#0f172a}
+
+    /* Container to center content */
+    .container{max-width:1470px;margin:0 auto;padding:0 25px}
+
+    /* NAVBAR */
+
+.container.nav-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 0;
+}
+.nav-overlay .nav-inner {
+  background: linear-gradient(180deg, rgba(0,0,0,0.38), rgba(0,0,0,0.10));
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding-left:20px; padding-right:20px;
+}
+.nav-overlay .brand-text,
+.nav-overlay a,
+.nav-overlay button { color:#ffffff !important; }
+
+
+/* shift the brand group slightly right from the container edge */
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-left: 18px; /* move brand a bit to the right; increase if you want more */
+}
+
+/* tighten logo sizing and allow a precise horizontal nudge */
+.logo {
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#ff7a59,#ff5eaa);
+  color:#fff;
+  font-weight:800;
+  transform: translateX(6px); /* small right shift of the logo itself */
+}
+
+/* push the right-side links group to the far right */
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-left: auto; /* key: pushes this group to the far right */
+  padding-right: 18px; /* space from the page edge */
+}
+
+/* optional: increase clickable hit area for the CTA */
+.nav-cta-overlay {
+  padding:10px 14px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.08);
+  color:#0e145e83;
+  border:1px solid rgba(255,255,255,0.06);
+  font-weight:700;
+}
+
+    /* HERO */
+    .hero-wrap{padding-top:72px;display:flex;justify-content:center}
+    .hero{
+      width:100%;
+      max-width:1550px;          /* EDIT: change max width here if needed */
+      height:60vh;               /* EDIT: change hero height here if needed */
+      max-height:780px;
+      min-height:420px;
+      border-radius:9px;
+      overflow:hidden;
+      position:relative;
+      margin:11px;
+      box-shadow:0 10px 30px rgba(15, 46, 184, 0.12);
+      background:#043d619a;           /* fallback color while image loads */
+    }
+    .hero img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      display:block;
+      -webkit-user-drag:none;
+    }
+    .hero-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,0.36) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.36) 100%);
+      pointer-events:none;
+    }
+    .hero-inner{position:relative;z-index:5;height:100%;display:flex;align-items:center;padding:28px}
+    .hero-content{max-width:680px;color:white}
+    .hero h1{font-size:clamp(28px,4.2vw,48px);line-height:1;margin-bottom:10px}
+    .hero p{margin-top:8px;color:rgba(255,255,255,0.9);max-width:50ch}
+    /* small responsive adjustments */
+    @media(min-width:1024px){ .hero{height:70vh;min-height:520px} .nav-links{display:flex} }
+    /* PASTE into your <style> */
+
+/* Overlay boxes (matches hero CTA style and fonts) */
+/* STACKED overlay boxes — vertical list */
+.overlay-column {
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:20px;
+  width:100%;
+  max-width:420px; /* adjust if you want wider/narrower column */
+}
+
+/* ensure boxes fill the column */
+.overlay-column .overlay-box {
+  width:100%;
+  flex:0 0 auto;
+  min-width:0;
+  max-width:none;
+  padding:22px; /* slightly larger padding for stacked layout */
+}
+
+/* mobile adjustments */
+@media (max-width:480px){
+  .overlay-column{max-width:100%;gap:12px}
+  .overlay-column .overlay-box{padding:16px}
+}
+
+
+/* shared box styles */
+.overlay-box {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  padding:20px 22px;
+  border-radius:14px;
+  min-width:220px;
+  max-width:360px;
+  flex:1 1 320px;
+  box-shadow:0 8px 26px rgba(6,18,48,0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.06);
+  font-weight:700;
+  color:var(--overlay-text, #0f172a);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* left peach variant */
+.overlay-box.peach {
+  background: linear-gradient(180deg, rgba(255,122,89,0.14), rgba(255,122,89,0.08));
+  color: #fff;
+  border: 1px solid rgba(255,122,89,0.14);
+  box-shadow: 0 10px 36px rgba(255,100,80,0.08);
+}
+
+/* right white/soft variant */
+.overlay-box.white {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  color: #061525;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* inside title and subtitle */
+.overlay-box .box-title {
+  font-size:16px;
+  letter-spacing:0.02em;
+  line-height:1.05;
+}
+.overlay-box .box-sub {
+  font-size:13px;
+  font-weight:600;
+  opacity:0.92;
+  letter-spacing:0.01em;
+}
+
+/* CTA inside box */
+.overlay-box .box-cta {
+  margin-top:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+/* color variants for CTAs */
+.overlay-box.peach .box-cta {
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+}
+.overlay-box.white .box-cta {
+  background:linear-gradient(90deg,#ff7a59,#ff5eaa);
+  color:#fff;
+}
+
+/* responsive tweaks */
+@media (max-width:720px){
+  .overlay-row{flex-direction:column;gap:12px}
+  .overlay-box{max-width:100%}
+}
+/* HORIZONTAL layout: responsive row that wraps */
+.overlay-row {
+  display:flex;
+  gap:18px;
+  margin-top:20px;
+  align-items:stretch;
+  flex-wrap:wrap;
+  width:100%;
+  justify-content:flex-start; /* change to center or space-between as needed */
+}
+
+/* each box flexes but stays readable */
+.overlay-row .overlay-box {
+  flex: 1 1 240px; /* min comfortable width 240px, will grow */
+  min-width: 220px;
+  max-width: 360px;
+  padding:20px;
+}
+
+/* tighter spacing variant for very wide screens (optional) */
+@media (min-width:1400px) {
+  .overlay-row { gap:22px; }
+  .overlay-row .overlay-box { flex: 1 1 260px; max-width:320px; }
+}
+
+/* mobile: stack two-per-row until single column under 480px */
+@media (max-width:920px) {
+  .overlay-row .overlay-box { flex: 1 1 45%; } /* two per row */
+}
+@media (max-width:480px) {
+  .overlay-row .overlay-box { flex: 1 1 100%; } /* single column on small phones */
+}
+/* Equalize sizes, tighten spacing, and nudge row down */
+.overlay-row {
+  display:flex;
+  gap:18px;                 /* reduced gap between boxes */
+  margin-top:350px;          /* bring row closer to headline */
+  align-items:stretch;
+  flex-wrap:wrap;
+  width:300%;
+  justify-content:flex-start; 
+  padding-right: 53.2px;
+  padding-left: 0px;
+  margin-right: 0px;
+}
+
+/* Force equal visual size on common desktop widths */
+.overlay-row .overlay-box {
+  flex: 1 1 280px;          /* same base flex-basis for each box */
+  min-width: 300px;
+  max-width: 60px;         /* cap width so all boxes look equal */
+  padding:20px 30px;        /* slightly smaller padding for tighter layout */
+  box-shadow:0 8px 22px rgba(6,18,48,0.14);
+}
+
+/* Slightly smaller boxes on narrow but multi-column widths */
+@media (max-width:1100px) {
+  .overlay-row .overlay-box { flex: 1 1 220px; max-width:260px; }
+}
+
+/* Two-per-row breakpoint */
+@media (max-width:920px) {
+  .overlay-row .overlay-box { flex: 1 1 45%; max-width:none; }
+}
+
+/* Single column on small phones */
+@media (max-width:480px) {
+  .overlay-row { gap:12px; margin-top:10px; }
+  .overlay-row .overlay-box { flex: 1 1 100%; padding:14px; }
+}
+/* ABOUT SECTION (separate block below hero) */
+.about-section {
+  padding:64px 0;
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  position:relative;
+  z-index:1;
+}
+
+.about-inner {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  align-items:center;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+.about-media img {
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  object-fit:cover;
+  box-shadow:0 14px 40px rgba(6,18,48,0.06);
+}
+
+.about-copy h2 {
+  font-size:clamp(22px,2.6vw,32px);
+  margin:0 0 10px;
+  color:#0f172a;
+  font-weight:800;
+}
+.about-lead {
+  color:#334155;
+  font-size:15px;
+  line-height:1.5;
+  margin-bottom:18px;
+  max-width:55ch;
+}
+
+.about-stats {
+  display:flex;
+  gap:18px;
+  margin-top:6px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.stat {
+  padding:12px 14px;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  align-items:flex-start;
+  background:transparent;
+}
+.stat-value { font-size:20px; font-weight:800; color:#0f172a; }
+.stat-label { font-size:12px; color:#64748b; font-weight:700; letter-spacing:0.04em; }
+
+.about-cta { display:flex; gap:12px; align-items:center; margin-top:6px; }
+.btn-primary {
+  background:linear-gradient(90deg,#ff7a59,#ff5eaa);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:800;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 30px rgba(255,90,120,0.12);
+}
+.btn-ghost {
+  background:#ffffff;
+  border:1px solid #e6eef6;
+  padding:10px 14px;
+  border-radius:10px;
+  color:#0f172a;
+  font-weight:700;
+  text-decoration:none;
+}
+
+/* Responsive: stack columns on small screens */
+@media (max-width:920px) {
+  .about-inner { grid-template-columns:1fr; gap:22px; }
+  .about-media img { max-height:360px; object-position:center; }
+  .about-cta { flex-direction:column; align-items:stretch; }
+  .btn-primary, .btn-ghost { width:100%; }
+}
+/* ---- Shared section visuals ---- */
+.section-block { padding:64px 0; background:linear-gradient(180deg,#fbfdff,#ffffff); }
+.section-inner { max-width:1200px; margin:0 auto; padding:0 20px; display:grid; grid-template-columns:1fr 520px; gap:32px; align-items:center; }
+
+/* media panel */
+.section-media { border-radius:12px; overflow:hidden; box-shadow:0 18px 48px rgba(6,18,48,0.06); min-height:320px; background-size:cover; background-position:center; }
+
+/* content panel */
+.section-copy h3 { margin:0 0 8px; font-size:clamp(20px,2.6vw,28px); font-weight:900; color:#061525; letter-spacing:0.002em; }
+.section-copy p.lead { margin:0 0 16px; color:#334155; font-size:15px; line-height:1.5; max-width:56ch; }
+
+/* solutions mini-cards inside content */
+.solutions-mini { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; margin-bottom:14px; }
+.mini-card { background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,252,255,0.96)); border-radius:12px; padding:12px 14px; box-shadow:0 10px 30px rgba(6,18,48,0.04); border:1px solid #eef4fb; display:flex; gap:10px; align-items:center; min-width:220px; flex:1 1 220px; }
+.mini-card .icon { width:44px; height:44px; border-radius:10px; display:grid; place-items:center; color:#fff; font-weight:800; }
+.mini-card .mini-text { font-weight:800; color:#061525; font-size:13px; }
+
+/* stats row */
+.stats-row { display:flex; gap:12px; margin-top:10px; flex-wrap:wrap; }
+.stat { background:transparent; padding:10px 12px; border-radius:10px; display:flex; flex-direction:column; gap:4px; min-width:120px; }
+.stat .value { font-weight:900; font-size:18px; color:#061525; }
+.stat .label { font-size:12px; color:#64748b; font-weight:700; }
+
+/* CTA row */
+.section-ctas { display:flex; gap:12px; margin-top:14px; align-items:center; }
+.btn-primary { background:linear-gradient(90deg,#ff7a59,#ff5eaa); color:#fff; padding:10px 14px; border-radius:10px; font-weight:800; text-decoration:none; box-shadow:0 10px 30px rgba(255,90,120,0.12); }
+.btn-ghost { background:#fff; border:1px solid #e6eef6; color:#0f172a; padding:10px 14px; border-radius:10px; font-weight:700; text-decoration:none; }
+
+/* Accent color variants for icons */
+.icon-peach { background:linear-gradient(90deg,#ff7a59,#ff5eaa); }
+.icon-blue  { background:linear-gradient(90deg,#3b82f6,#60a5fa); }
+.icon-green { background:linear-gradient(90deg,#10b981,#34d399); }
+.icon-indigo { background:linear-gradient(90deg,#6366f1,#8b5cf6); }
+
+/* small tweaks for visual parity */
+.section-copy .kicker { font-size:12px; color:#ff7a59; font-weight:800; letter-spacing:0.06em; margin-bottom:6px; display:block; }
+
+/* responsive: stack on small screens */
+@media (max-width:980px) {
+  .section-inner { grid-template-columns:1fr; gap:20px; }
+  .section-media { min-height:260px; }
+  .mini-card { flex:1 1 48%; min-width:46%; }
+}
+@media (max-width:520px) {
+  .mini-card { flex:1 1 100%; min-width:100%; }
+  .section-ctas { flex-direction:column; align-items:stretch; }
+  .btn-primary, .btn-ghost { width:100%; }
+}
+/* FOUNDER SECTION — SHOWSTOPPER */
+.founder-hero {
+  padding:72px 0;
+  background: linear-gradient(180deg,#ffffff,#f7fbff);
+  position:relative;
+  overflow:visible;
+}
+
+/* subtle abstract SVG shape behind content */
+.founder-hero::before {
+  content:"";
+  position:absolute;
+  inset:auto -6% auto auto;
+  width:680px;
+  height:680px;
+  background: radial-gradient(circle at 20% 20%, rgba(99,102,241,0.10), transparent 20%),
+              radial-gradient(circle at 80% 70%, rgba(255,122,89,0.06), transparent 25%);
+  filter: blur(36px);
+  transform: rotate(8deg);
+  z-index:0;
+  pointer-events:none;
+}
+
+/* layout */
+.founder-wrap { max-width:1200px; margin:0 auto; padding:0 20px; display:grid; grid-template-columns:420px 1fr; gap:28px; align-items:center; position:relative; z-index:2; }
+
+/* portrait card with gradient ring and subtle parallax tilt */
+.founder-portrait {
+  background:linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 22px 60px rgba(6,18,48,0.08);
+  border:1px solid rgba(14,58,99,0.04);
+  transform-style:preserve-3d;
+  perspective:1200px;
+}
+.founder-portrait .portrait-inner {
+  width:100%;
+  max-width:320px;
+  height:420px;
+  border-radius:14px;
+  overflow:hidden;
+  position:relative;
+  background:#e6f2ff url('1.jpg') center/cover no-repeat;
+  box-shadow: 0 18px 44px rgba(6,18,48,0.08);
+}
+
+/* gradient ring accent */
+.founder-portrait::after {
+  content:"";
+  position:absolute;
+  inset:auto 12px 12px auto;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background: linear-gradient(90deg,#ff7a59,#ff5eaa);
+  box-shadow:0 10px 30px rgba(255,90,120,0.12);
+  transform:translateZ(30px);
+  z-index:3;
+}
+
+/* copy column */
+.founder-copy-enhanced { padding:6px 8px; }
+.founder-kicker { display:inline-block; font-weight:900; color:#ff7a59; letter-spacing:0.06em; font-size:12px; margin-bottom:8px; }
+.founder-name { font-size:28px; font-weight:900; color:#061525; margin:0 0 6px; }
+.founder-role { color:#475569; font-weight:700; margin-bottom:12px; }
+
+/* animated underline and intro */
+.founder-intro { font-size:16px; color:#334155; line-height:1.6; max-width:64ch; margin-bottom:14px; }
+.underline-anim { display:inline-block; position:relative; }
+.underline-anim::after { content:""; position:absolute; left:0; bottom:-6px; height:6px; width:0; background:linear-gradient(90deg,#ff7a59,#ff5eaa); border-radius:6px; transition:width .45s cubic-bezier(.2,.9,.2,1); z-index:-1; }
+.underline-anim:hover::after { width:100%; }
+
+/* highlight quote */
+.founder-quote { margin:12px 0 18px; padding:14px 16px; border-radius:12px; background:linear-gradient(180deg,rgba(255,122,89,0.06),rgba(99,102,241,0.03)); color:#0f172a; font-weight:700; box-shadow:inset 0 1px 0 rgba(255,255,255,0.02); }
+
+/* skills / chips */
+.founder-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.chip { background:#ffffff; border:1px solid #eef6ff; padding:8px 10px; border-radius:999px; font-weight:800; color:#0f172a; box-shadow:0 8px 18px rgba(6,18,48,0.04); font-size:13px; }
+
+/* metrics row */
+.founder-stats { display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+.founder-stat { background:linear-gradient(180deg,#fff,#fbfdff); padding:12px 14px; border-radius:12px; box-shadow:0 10px 24px rgba(6,18,48,0.04); border:1px solid #eef4fb; min-width:120px; }
+.founder-stat .value { font-weight:900; font-size:18px; color:#061525; }
+.founder-stat .label { font-size:12px; color:#64748b; font-weight:700; }
+
+/* CTA row with micro animation */
+.founder-ctas { display:flex; gap:12px; margin-top:18px; align-items:center; }
+.btn-ghost-cta { background:#fff; border:1px solid #e6eef6; padding:10px 14px; border-radius:10px; color:#0f172a; font-weight:800; text-decoration:none; }
+.btn-primary-cta { background:linear-gradient(90deg,#ff7a59,#ff5eaa); color:#fff; padding:12px 16px; border-radius:12px; font-weight:900; text-decoration:none; box-shadow:0 12px 36px rgba(255,90,120,0.12); transform:translateY(0); transition:transform .16s ease, box-shadow .16s ease; }
+.btn-primary-cta:hover { transform:translateY(-4px); box-shadow:0 18px 48px rgba(255,90,120,0.16); }
+
+/* small social row */
+.founder-social { display:flex; gap:10px; margin-top:8px; }
+.social-pill { background:#eef6ff; color:#0f172a; padding:8px 10px; border-radius:999px; font-weight:700; font-size:13px; text-decoration:none; border:1px solid #e3f0ff; }
+
+/* reveal on scroll (css only) */
+.reveal { opacity:0; transform: translateY(12px); transition:opacity .6s ease, transform .6s ease; will-change:opacity,transform; }
+.reveal.visible { opacity:1; transform: translateY(0); }
+
+/* responsive */
+@media (max-width:980px){
+  .founder-wrap { grid-template-columns:1fr; }
+  .founder-portrait { order:1; }
+  .founder-copy-enhanced { order:2; }
+  .founder-portrait .portrait-inner { height:320px; }
+}
+@media (max-width:520px){
+  .founder-portrait .portrait-inner { height:260px; }
+  .founder-name { font-size:22px; }
+}
+/* CONTACT SECTION */
+.contact-section {
+  padding:72px 0;
+  background: linear-gradient(180deg,#ffffff,#f7fbff);
+}
+.contact-inner {
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:28px;
+  align-items:start;
+}
+
+/* left: contact form card */
+.contact-card {
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius:14px;
+  padding:22px;
+  box-shadow:0 18px 48px rgba(6,18,48,0.06);
+  border:1px solid #eef4fb;
+}
+.contact-kicker { font-size:12px; color:#ff7a59; font-weight:900; letter-spacing:0.06em; margin-bottom:8px; display:block; }
+.contact-title { font-size:22px; font-weight:900; color:#061525; margin:0 0 8px; }
+.contact-desc { color:#334155; font-size:15px; margin-bottom:14px; line-height:1.6; }
+
+/* form layout */
+.contact-form { display:grid; gap:12px; }
+.input-row { display:flex; gap:12px; }
+.input-row .form-field { flex:1; }
+.form-field { display:flex; flex-direction:column; gap:6px; }
+.form-field label { font-size:13px; color:#475569; font-weight:700; }
+.form-field input,
+.form-field textarea,
+.form-field select {
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #e6eef6;
+  background:#fff;
+  font-size:14px;
+  color:#061525;
+  outline:none;
+  transition:box-shadow .12s ease, border-color .12s ease;
+}
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus { box-shadow:0 8px 20px rgba(6,18,48,0.06); border-color:rgba(99,102,241,0.12); }
+
+.form-field textarea { min-height:120px; resize:vertical; }
+
+/* form actions */
+.form-actions { display:flex; gap:12px; align-items:center; margin-top:6px; }
+.btn-send { background: linear-gradient(90deg,#ff7a59,#ff5eaa); color:#fff; padding:10px 16px; border-radius:10px; font-weight:900; border:0; cursor:pointer; box-shadow:0 10px 30px rgba(255,90,120,0.12); }
+.btn-clear { background:#fff; border:1px solid #e6eef6; color:#0f172a; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer; }
+
+/* right: contact details card */
+.contact-info {
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius:14px;
+  padding:22px;
+  box-shadow:0 18px 48px rgba(6,18,48,0.06);
+  border:1px solid #eef4fb;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.info-kicker { font-size:12px;color:#ff7a59;font-weight:900;letter-spacing:0.06em;display:block }
+.info-title { font-size:18px;font-weight:900;color:#061525;margin:0 0 4px }
+.info-text { color:#334155;font-size:14px;line-height:1.5 }
+
+/* contact rows */
+.contact-row { display:flex; gap:12px; align-items:flex-start; }
+.contact-icon { width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(90deg,#3b82f6,#60a5fa);color:#fff;font-weight:800; }
+.contact-meta { display:flex;flex-direction:column; gap:4px }
+
+/* small note / hours */
+.contact-note { font-size:13px;color:#64748b; }
+
+/* responsive */
+@media (max-width:980px) {
+  .contact-inner { grid-template-columns:1fr; }
+  .contact-form .input-row { flex-direction:column; }
+  .form-field textarea { min-height:100px; }
+  .form-actions { flex-direction:column; align-items:stretch; }
+}
+/* FOOTER */
+.site-footer {
+  background: linear-gradient(180deg,#061525,#07132a);
+  color:#cfe7ff;
+  padding:48px 0 28px;
+  border-top:1px solid rgba(255,255,255,0.04);
+}
+.footer-inner {
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns: 1fr 1fr 280px;
+  gap:24px;
+  align-items:start;
+}
+
+/* brand / short */
+.footer-brand { display:flex; flex-direction:column; gap:12px; }
+.footer-logo { width:56px; height:56px; border-radius:12px; display:grid; place-items:center; font-weight:900; background:linear-gradient(135deg,#ff7a59,#ff5eaa); color:#fff; font-size:20px; }
+.footer-desc { color:#9fc6ff; max-width:40ch; font-size:14px; }
+
+/* nav lists */
+.footer-nav { display:flex; gap:18px; }
+.footer-col { display:flex; flex-direction:column; gap:8px; }
+.footer-col h4 { margin:0; color:#e6f6ff; font-size:13px; letter-spacing:0.02em; font-weight:900; }
+.footer-col a { color:#bfe0ff; text-decoration:none; font-weight:700; font-size:14px; }
+.footer-col a:hover { color:#fff; text-decoration:underline; }
+
+/* newsletter / contact mini */
+.footer-contact { background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01)); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); }
+.footer-contact p { margin:0 0 10px; color:#cfe7ff; font-size:14px; }
+.footer-input { display:flex; gap:8px; }
+.footer-input input { flex:1; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); color:#fff; outline:none; }
+.footer-input button { background:linear-gradient(90deg,#ff7a59,#ff5eaa); color:#fff; border:0; padding:10px 14px; border-radius:10px; font-weight:800; cursor:pointer; }
+
+/* bottom bar */
+.footer-bottom { margin-top:22px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid rgba(255,255,255,0.03); padding-top:16px; }
+.copyright { color:#9fc6ff; font-weight:600; font-size:13px; }
+.footer-social { display:flex; gap:10px; }
+.social-link { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:10px; background:rgba(255,255,255,0.02); color:#cfe7ff; text-decoration:none; font-weight:800; }
+
+/* back-to-top */
+.back-to-top { background:linear-gradient(90deg,#ff7a59,#ff5eaa); width:44px; height:44px; border-radius:10px; display:grid; place-items:center; color:#fff; text-decoration:none; font-weight:900; box-shadow:0 10px 30px rgba(255,90,120,0.12); }
+
+/* responsive */
+@media (max-width:980px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction:column; align-items:flex-start; gap:12px; }
+  .footer-col { flex-direction:row; gap:12px; }
+}
+/* NAVBAR — showstopper interactive */
+.nav-hero { position:fixed; inset:0 0 auto 0; z-index:999; width:100%; transition:backdrop-filter .36s ease, padding .28s ease; padding:5px 0; }
+.nav-inner { display:flex; align-items:center; gap:18px; justify-content:space-between; max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* brand */
+.brand { display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit; z-index:5; }
+.brand-mark { width:56px; height:56px; border-radius:12px; display:grid; place-items:center; font-weight:900; color:#fff; background:linear-gradient(135deg,#ff7a59,#ff5eaa); box-shadow:0 10px 30px rgba(255,90,120,0.12); transform-origin:center; transition:transform .28s cubic-bezier(.2,.9,.3,1); }
+.brand-mark span { font-size:20px; letter-spacing:0.02em; }
+.brand-name { font-weight:900; color:#fff; font-size:15px; letter-spacing:0.04em; }
+
+/* centered nav */
+.nav-center { position:relative; display:flex; align-items:center; justify-content:center; flex:1; pointer-events:auto; }
+.nav-list { display:flex; gap:22px; list-style:none; margin:0; padding:0; align-items:center; }
+.nav-link { color:rgba(255,255,255,0.92); text-decoration:none; font-weight:800; padding:8px 6px; border-radius:6px; position:relative; transition:transform .18s ease, color .18s ease; }
+.nav-link:focus { outline:2px solid rgba(255,255,255,0.14); outline-offset:4px; border-radius:8px; }
+
+/* magnetic hover: link subtly moves toward cursor using JS */
+.nav-link[data-magnet="true"] { will-change:transform; }
+
+/* animated underline */
+.nav-underline { position:absolute; left:0; bottom:-6px; height:4px; width:0; border-radius:6px; background:linear-gradient(90deg,#ff7a59,#ff5eaa); transition:left .28s cubic-bezier(.2,.9,.3,1), width .28s cubic-bezier(.2,.9,.3,1), opacity .18s ease; opacity:0; pointer-events:none; }
+
+/* CTA magnetic button */
+.btn-magnetic { display:inline-grid; place-items:center; padding:10px 14px; border-radius:12px; font-weight:900; color:#061525; background:linear-gradient(90deg,#fff,#fff); box-shadow:0 8px 28px rgba(255,90,120,0.14); border:0; transform-origin:center; transition:transform .18s ease, box-shadow .18s ease; cursor:pointer; }
+.btn-magnetic:hover { transform:translateY(-4px) scale(1.02); box-shadow:0 18px 44px rgba(255,90,120,0.20); }
+
+/* glass background when scrolled */
+.nav-hero.scrolled { backdrop-filter: blur(8px) saturate(120%); background: linear-gradient(180deg, rgba(6,18,37,0.28), rgba(6,18,37,0.12)); padding:10px 0; }
+.nav-hero.scrolled .brand-mark { transform:scale(.86); }
+
+/* hamburger */
+.hamburger { background:transparent; border:0; color:#fff; display:inline-grid; place-items:center; width:44px; height:44px; border-radius:10px; cursor:pointer; }
+
+/* mobile circular reveal menu */
+.mobile-menu { position:fixed; inset:0; display:grid; place-items:center; pointer-events:none; z-index:998; }
+.mobile-menu .mobile-inner { position:relative; width:100%; max-width:720px; text-align:center; transform:scale(0.6); opacity:0; transition:transform .6s cubic-bezier(.18,.9,.32,1), opacity .36s ease; border-radius:20px; padding:48px 28px; background:linear-gradient(180deg,rgba(255,255,255,0.98),#fff); box-shadow:0 40px 120px rgba(6,18,48,0.18); pointer-events:auto; }
+.mobile-menu.open { pointer-events:auto; }
+.mobile-menu.open .mobile-inner { transform:scale(1); opacity:1; }
+
+/* mobile list */
+.mobile-list { list-style:none; padding:0; margin:8px 0 14px; display:flex; flex-direction:column; gap:14px; }
+.mobile-list a { font-weight:900; color:#061525; text-decoration:none; font-size:20px; }
+
+/* mobile cta */
+.mobile-cta { display:inline-block; margin-top:12px; padding:12px 18px; border-radius:12px; background:linear-gradient(90deg,#ff7a59,#ff5eaa); color:#fff; text-decoration:none; font-weight:900; }
+
+/* accessibility / focus */
+.nav-list a:focus, .mobile-list a:focus { outline:3px solid rgba(99,102,241,0.18); outline-offset:6px; border-radius:8px; }
+
+/* responsive adjustments */
+@media (max-width:980px) {
+  .nav-list { display:none; }
+  .brand-name { display:none; }
+  .nav-center { justify-content:flex-start; }
+  .btn-magnetic { display:none; }
+}
+/* Brand logo sizing and layout */
+.brand { display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit; }
+.brand-logo {
+  width:56px; height:56px; display:block; object-fit:contain; border-radius:12px;
+  background:linear-gradient(135deg,#ff7a59,#ff5eaa); padding:8px; box-shadow:0 10px 30px rgba(255,90,120,0.12);
+}
+
+/* optional: tighter compact mode for small screens / scrolled state */
+.nav-hero.scrolled .brand-logo { width:44px; height:44px; padding:6px; border-radius:10px; }
+
+/* wordmark styling */
+.brand-name-wrap { display:flex; flex-direction:column; line-height:1; }
+.brand-name { font-weight:900; font-size:15px; color:#fff; letter-spacing:0.03em; }
+.brand-sub { font-size:11px; color:rgba(255,255,255,0.88); font-weight:800; opacity:0.9; }
+
+/* hide wordmark on very small screens */
+@media (max-width:640px) {
+  .brand-name-wrap { display:none; }
+  .brand-logo { width:48px; height:48px; padding:6px; }
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+<header id="siteHeader" class="nav-hero" role="banner" aria-label="Main navigation">
+  <div class="nav-inner container">
+    <a href="#top" class="brand" aria-label="Vayun home">
+  <!-- Preferred: SVG (crisp at any size) -->
+  <img src="vayun-mark.svg" alt="Vayun logo" class="brand-logo" />
+
+  <!-- If you want the wordmark next to the mark -->
+  <div class="brand-name-wrap">
+    <span class="brand-name">Vayun</span>
+    <span class="brand-sub" aria-hidden="true">Drone Technologies</span>
+  </div>
+</a>
+
+
+    <nav class="nav-center" role="navigation" aria-label="Primary">
+      <ul class="nav-list" role="menubar">
+        <li role="none"><a role="menuitem" href="#home" class="nav-link">Home</a></li>
+        <li role="none"><a role="menuitem" href="#about" class="nav-link">About</a></li>
+        <li role="none"><a role="menuitem" href="#solutions" class="nav-link">Solutions</a></li>
+        <li role="none"><a role="menuitem" href="#founder" class="nav-link">Founder</a></li>
+        <li role="none"><a role="menuitem" href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <span class="nav-underline" aria-hidden="true"></span>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#careers" class="btn-magnetic" id="ctaCareer">Careers</a>
+      <button class="hamburger" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true"><path d="M1 1h20M1 7h20M1 13h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile circular reveal menu -->
+  <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-inner">
+      <button class="mobile-close" id="navClose" aria-label="Close menu">✕</button>
+      <ul class="mobile-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#founder">Founder</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#careers" class="mobile-cta">Careers</a></li>
+      </ul>
+      <div class="mobile-foot">hello@vayun.ai · Bengaluru</div>
+    </div>
+  </div>
+</header>
+
+ <!-- HERO (background image) -->
+  <div class="hero-wrap">
+    <div class="hero" role="banner" aria-label="Hero: Autonomy in Flight">
+      <!-- EDIT: replace the filename below with your local image placed next to index.html -->
+      <!-- Example: <img src="vayun-hero-2500.png" alt="Drone over fields" width="2500" height="2500" /> -->
+      <img src="2.png" alt="Drone over fields" width="2500" height="2500" />
+      <!-- END EDIT -->
+
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-inner container">
+        <div style="width:20%; display:flex; justify-content:center; margin-top:60px;">
+  <div class="overlay-row" style="max-width:1800px;">
+    <!-- overlay-box items here -->
+  </div>
+</div>
+        <!-- Replace the previous .overlay-column block with this .overlay-row HTML -->
+<div class="overlay-row" aria-hidden="false">
+  <div class="overlay-box peach" role="group" aria-label="Agriculture">
+    <div class="box-title">Agriculture</div>
+    <div class="box-sub">CROP MANAGEMENT · PLANT HEALTH</div>
+    <a href="#agri" class="box-cta" role="button">Explore Agriculture</a>
+  </div>
+
+  <div class="overlay-box white" role="group" aria-label="Government">
+    <div class="box-title">Government</div>
+    <div class="box-sub">CIVILIAN SAFETY · PUBLIC SAFETY</div>
+    <a href="#gov" class="box-cta" role="button">Explore Government</a>
+  </div>
+
+  <div class="overlay-box peach" role="group" aria-label="Commercial">
+    <div class="box-title">Commercial</div>
+    <div class="box-sub">INFRASTRUCTURE INSPECTION · REAL ESTATE</div>
+    <a href="#commercial" class="box-cta" role="button">Explore Commercial</a>
+  </div>
+
+  <div class="overlay-box white" role="group" aria-label="Photography">
+    <div class="box-title">Photography</div>
+    <div class="box-sub">AERIAL PHOTOGRAPHY · CINEMATICS</div>
+    <a href="#photography" class="box-cta" role="button">Explore Photography</a>
+  </div>
+</div>
+        <!-- END REPLACE -->
+      </div>
+    </div>
+  </div>
+  <!-- ABOUT SECTION (standalone — place directly after .hero-wrap) -->
+<section id="about" class="about-section" aria-labelledby="about-heading">
+  <div class="container about-inner">
+    <div class="about-media">
+      <!-- EDIT: replace filename with a real image if you want a visual here -->
+      <img src="3.jpg" alt="Drone inspecting fields" />
+    </div>
+
+    <div class="about-copy">
+      <h2 id="about-heading">Why VAYUN</h2>
+      <p class="about-lead">We design autonomous drone systems that deliver actionable insights, improve operational safety, and scale across Agriculture, Government, Commercial, and Photography.</p>
+
+      <div class="about-cta">
+        <a href="#contact" class="btn btn-primary">Book a Demo</a>
+        <a href="#solutions" class="btn btn-ghost">See Solutions</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="agriculture" class="section-block" aria-labelledby="agri-title">
+  <div class="section-inner">
+    <div class="section-media" style="background-image:url('4.png');" role="img" aria-label="Drone surveying crops"></div>
+
+    <div class="section-copy">
+      <span class="kicker">Agriculture</span>
+      <h3 id="agri-title">Precision agriculture drones built for scale</h3>
+      <p class="lead">Autonomous multispectral surveys, precision spray systems, and plant-health analytics that increase yield while reducing input costs.</p>
+
+      <div class="solutions-mini" aria-hidden="false">
+        <div class="mini-card"><div class="icon icon-peach">PH</div><div class="mini-text">Plant Health Mapping</div></div>
+        <div class="mini-card"><div class="icon icon-green">CM</div><div class="mini-text">Crop Monitoring</div></div>
+        <div class="mini-card"><div class="icon icon-blue">SP</div><div class="mini-text">Targeted Spraying</div></div>
+        <div class="mini-card"><div class="icon icon-indigo">RT</div><div class="mini-text">Real-time Telemetry</div></div>
+      </div>
+
+      <div class="stats-row" role="list">
+        <div class="stat" role="listitem"><div class="value">>10,000 ha</div><div class="label">Surveyed</div></div>
+        <div class="stat" role="listitem"><div class="value">+30%</div><div class="label">Yield uplift</div></div>
+        <div class="stat" role="listitem"><div class="value">0.5 L/ha</div><div class="label">Avg chemical use</div></div>
+      </div>
+
+      <div class="section-ctas">
+        <a class="btn-primary" href="#contact">Request Agri Demo</a>
+        <a class="btn-ghost" href="#solutions">See Agri Solutions</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="government" class="section-block" aria-labelledby="gov-title">
+  <div class="section-inner">
+    <div class="section-media" style="background-image:url('gov-hero.jpg');" role="img" aria-label="Drone supporting public safety"></div>
+
+    <div class="section-copy">
+      <span class="kicker">Government</span>
+      <h3 id="gov-title">Rapid-response and situational awareness</h3>
+      <p class="lead">Automated mission planning, live mapping, and thermal/RGB payloads designed for search, rescue, and large-scale surveying.</p>
+
+      <div class="solutions-mini">
+        <div class="mini-card"><div class="icon icon-blue">SR</div><div class="mini-text">Search & Rescue</div></div>
+        <div class="mini-card"><div class="icon icon-indigo">IM</div><div class="mini-text">Incident Mapping</div></div>
+        <div class="mini-card"><div class="icon icon-green">TS</div><div class="mini-text">Thermal Surveillance</div></div>
+        <div class="mini-card"><div class="icon icon-peach">LP</div><div class="mini-text">Large-area Patrols</div></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="value"><1 min</div><div class="label">Avg response spin-up</div></div>
+        <div class="stat"><div class="value">500+ km²</div><div class="label">Surveyed/day</div></div>
+        <div class="stat"><div class="value">99%</div><div class="label">Mission success</div></div>
+      </div>
+
+      <div class="section-ctas">
+        <a class="btn-primary" href="#contact">Request Govt Info</a>
+        <a class="btn-ghost" href="#solutions">See Govt Solutions</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="commercial" class="section-block" aria-labelledby="comm-title">
+  <div class="section-inner">
+    <div class="section-media" style="background-image:url('commercial-hero.jpg');" role="img" aria-label="Drone inspecting infrastructure"></div>
+
+    <div class="section-copy">
+      <span class="kicker">Commercial</span>
+      <h3 id="comm-title">Automated inspections and asset monitoring</h3>
+      <p class="lead">Autonomous flight paths, high-resolution photogrammetry, and AI-driven defect detection for solar, towers, and industrial sites.</p>
+
+      <div class="solutions-mini">
+        <div class="mini-card"><div class="icon icon-indigo">IN</div><div class="mini-text">Inspections</div></div>
+        <div class="mini-card"><div class="icon icon-blue">PD</div><div class="mini-text">Pipeline Detection</div></div>
+        <div class="mini-card"><div class="icon icon-green">SD</div><div class="mini-text">Solar Diagnostics</div></div>
+        <div class="mini-card"><div class="icon icon-peach">RM</div><div class="mini-text">Routine Monitoring</div></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="value">80%</div><div class="label">Inspection speed up</div></div>
+        <div class="stat"><div class="value">20x</div><div class="label">Data density</div></div>
+        <div class="stat"><div class="value"><$0.05</div><div class="label">Cost per asset</div></div>
+      </div>
+
+      <div class="section-ctas">
+        <a class="btn-primary" href="#contact">Request Commercial Demo</a>
+        <a class="btn-ghost" href="#solutions">See Commercial Solutions</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="photography" class="section-block" aria-labelledby="photo-title">
+  <div class="section-inner">
+    <div class="section-media" style="background-image:url('photo-hero.jpg');" role="img" aria-label="Cinematic aerial photography"></div>
+
+    <div class="section-copy">
+      <span class="kicker">Photography</span>
+      <h3 id="photo-title">Aerial cinematics and high-fidelity capture</h3>
+      <p class="lead">Precise gimbal control, RAW capture workflows, and stabilized flight paths for film, real estate, and creative productions.</p>
+
+      <div class="solutions-mini">
+        <div class="mini-card"><div class="icon icon-peach">AC</div><div class="mini-text">Aerial Cinematics</div></div>
+        <div class="mini-card"><div class="icon icon-indigo">RE</div><div class="mini-text">Real Estate Shoots</div></div>
+        <div class="mini-card"><div class="icon icon-blue">EV</div><div class="mini-text">Event Coverage</div></div>
+        <div class="mini-card"><div class="icon icon-green">VR</div><div class="mini-text">VR / Mapping</div></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="value">4K / 8K</div><div class="label">Capture options</div></div>
+        <div class="stat"><div class="value">120+</div><div class="label">Creative missions</div></div>
+        <div class="stat"><div class="value">99.9%</div><div class="label">Stability rating</div></div>
+      </div>
+
+      <div class="section-ctas">
+        <a class="btn-primary" href="#contact">Book a Shoot</a>
+        <a class="btn-ghost" href="#solutions">See Photo Work</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="founder" class="founder-hero" aria-labelledby="founder-heading">
+  <div class="founder-wrap">
+
+    <!-- PORTRAIT CARD -->
+    <div class="founder-portrait reveal" data-reveal>
+      <div class="portrait-inner" id="portraitInner" aria-hidden="false"></div>
+    </div>
+
+    <!-- COPY -->
+    <div class="founder-copy-enhanced reveal" data-reveal>
+      <span class="founder-kicker">FOUNDER</span>
+      <h2 id="founder-heading" class="founder-name">Yuvan</h2>
+      <div class="founder-role">Founder · Vayun Drone Technologies · Robotics & Autonomous Systems</div>
+
+      <p class="founder-intro">
+        I build resilient, production-grade autonomous drone platforms that translate robotics research into reliable field operations. My teams focus on safe autonomy, scalable deployments, and data-first systems that give operators confident decision-making at scale.
+      </p>
+
+      <div class="founder-quote">"We design systems that work in the real world — repeatable, measurable, and built for scale."</div>
+
+      <div class="founder-chips">
+        <div class="chip">Robotics · ROS2</div>
+        <div class="chip">Computer Vision</div>
+        <div class="chip">Autonomy</div>
+        <div class="chip">Field Ops</div>
+        <div class="chip">Prompt Engineering</div>
+      </div>
+
+      <div class="founder-stats" role="list" aria-label="Founder metrics">
+        <div class="founder-stat" role="listitem"><div class="value">120+</div><div class="label">Deployments</div></div>
+        <div class="founder-stat" role="listitem"><div class="value">8K+</div><div class="label">Flight hours</div></div>
+        <div class="founder-stat" role="listitem"><div class="value">40+</div><div class="label">Partners</div></div>
+      </div>
+
+      <div class="founder-ctas">
+        <a class="btn-primary-cta" href="#contact">Book a Demo</a>
+        <a class="btn-ghost-cta" href="#team">See Team</a>
+      </div>
+
+      <div class="founder-social">
+        <a class="social-pill" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="social-pill" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contact" class="contact-section" aria-labelledby="contact-heading">
+  <div class="contact-inner container">
+
+    <!-- LEFT: contact form -->
+    <div class="contact-card" role="region" aria-labelledby="contact-form-heading">
+  <span class="contact-kicker">Get in touch</span>
+  <h3 id="contact-form-heading" class="contact-title">Let's build something together</h3>
+  <p class="contact-desc">Tell us about your project, timeline, and goals. We'll respond within one business day to schedule a demo or technical call.</p>
+
+  <!-- Netlify-ready form: data-netlify + honeypot + hidden form-name -->
+  <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form" novalidate>
+    <input type="hidden" name="form-name" value="contact" />
+    <input type="hidden" name="bot-field" />
+
+    <div class="input-row">
+      <div class="form-field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your full name" required />
+      </div>
+      <div class="form-field">
+        <label for="org">Organization</label>
+        <input id="org" name="org" type="text" placeholder="Company or org (optional)" />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@company.com" required />
+    </div>
+
+    <div class="form-field">
+      <label for="topic">I am interested in</label>
+      <select id="topic" name="topic" aria-label="Interest area">
+        <option value="demo">Request Demo</option>
+        <option value="partnership">Partnership</option>
+        <option value="support">Support</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Tell us more about your use case or question" required></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-send" aria-live="polite">Send message</button>
+      <button type="button" id="formClear" class="btn-clear">Clear</button>
+    </div>
+
+    <div id="formStatus" aria-live="polite" style="margin-top:10px;color:#0f172a;font-weight:700;display:none"></div>
+  </form>
+</div>
+
+<!-- Client-side form UX: keeps your existing validation + shows status; falls back to Netlify native post if JS disabled -->
+<script>
+  (function(){
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const clear = document.getElementById('formClear');
+
+    function showMessage(msg, ok=true){
+      status.style.display='block';
+      status.style.color = ok ? '#0f172a' : '#b91c1c';
+      status.textContent = msg;
+      setTimeout(()=>{ status.style.display = 'none'; }, 6000);
+    }
+
+    // Client-side submission: attempt AJAX post to Netlify; if fails, let native form submit occur
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      // honeypot check
+      if (form['bot-field'].value) return;
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      if(!name || !email || !message){
+        showMessage('Please complete name, email and message.', false);
+        return;
+      }
+
+      const data = new FormData(form);
+
+      // Show immediate feedback
+      showMessage('Sending message...');
+
+      // Attempt AJAX submit to Netlify form endpoint
+      fetch('/', { method: 'POST', body: data })
+        .then(res => {
+          if (res.ok) {
+            showMessage('Message sent — we will be in touch shortly.');
+            form.reset();
+          } else {
+            // fallback message; Netlify will still capture if HTML form posts succeed
+            showMessage('Server responded with an error. If this persists, please email hello@vayun.ai', false);
+          }
+        })
+        .catch(()=> {
+          // network error fallback: inform user and allow native form submit as last resort
+          showMessage('Network error — trying fallback submit. If this continues, email hello@vayun.ai', false);
+          // create a regular form POST fallback by temporarily removing AJAX handler and submitting
+          form.removeEventListener('submit', arguments.callee);
+          form.submit();
+        });
+    });
+
+    clear.addEventListener('click', ()=>{ form.reset(); showMessage('Form cleared', true); });
+  })();
+</script>
+
+    <!-- RIGHT: contact details -->
+    <aside class="contact-info" role="complementary" aria-labelledby="contact-info-heading">
+      <span class="info-kicker">Contact</span>
+      <h4 id="contact-info-heading" class="info-title">Vayun Drone Technologies</h4>
+      <p class="info-text">HQ: Bengaluru North, Karnataka, India</p>
+
+      <div class="contact-row">
+        <div class="contact-icon" aria-hidden="true">📧</div>
+        <div class="contact-meta">
+          <div style="font-weight:800;color:#061525">Email</div>
+          <div class="info-text"><a href="mailto:hello@vayun.ai" style="color:inherit;text-decoration:none">hello@vayun.ai</a></div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon" style="background:linear-gradient(90deg,#10b981,#34d399)" aria-hidden="true">📞</div>
+        <div class="contact-meta">
+          <div style="font-weight:800;color:#061525">Phone</div>
+          <div class="info-text">+91 98765 43210</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon" style="background:linear-gradient(90deg,#ff7a59,#ff5eaa)" aria-hidden="true">📍</div>
+        <div class="contact-meta">
+          <div style="font-weight:800;color:#061525">Address</div>
+          <div class="info-text">Bengaluru North, Karnataka, India</div>
+        </div>
+      </div>
+
+      <p class="contact-note">Office hours: Mon–Fri, 09:30–18:00 IST</p>
+      <div style="margin-top:6px">
+        <a class="social-pill" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="social-pill" href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+      </div>
+    </aside>
+
+  </div>
+</section>
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo" aria-label="Site footer">
+  <div class="footer-inner container">
+
+    <div class="footer-brand">
+      <div class="footer-logo" aria-hidden="true">V</div>
+      <div>
+        <strong style="color:#ffffff;font-weight:900">Vayun Drone Technologies</strong>
+        <div class="footer-desc">Autonomous drone systems for agriculture, government, commercial, and creative workflows — built for scale and reliability.</div>
+      </div>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <div class="footer-col" aria-labelledby="footer-solutions">
+        <h4 id="footer-solutions">Solutions</h4>
+        <a href="#agriculture">Agriculture</a>
+        <a href="#government">Government</a>
+        <a href="#commercial">Commercial</a>
+        <a href="#photography">Photography</a>
+      </div>
+
+      <div class="footer-col" aria-labelledby="footer-company">
+        <h4 id="footer-company">Company</h4>
+        <a href="#about">About</a>
+        <a href="#founder">Founder</a>
+        <a href="#contact">Contact</a>
+        <a href="#careers">Careers</a>
+      </div>
+    </nav>
+
+    <div class="footer-contact" aria-labelledby="footer-news">
+      <h4 id="footer-news" style="margin:0;color:#e6f6ff;font-weight:900;font-size:13px">Stay updated</h4>
+      <p>Subscribe for product updates, launches, and field notes.</p>
+      <form id="footerSubscribe" onsubmit="return false;" aria-label="Subscribe form">
+        <div class="footer-input">
+          <input id="footerEmail" type="email" placeholder="you@company.com" aria-label="Email address" required />
+          <button id="footerSubscribeBtn" type="button">Subscribe</button>
+        </div>
+        <div id="footerSubscribeStatus" aria-live="polite" style="margin-top:8px;font-weight:700;color:#cfe7ff;display:none"></div>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="container footer-bottom">
+    <div class="copyright">© <span id="currentYear"></span> Vayun Drone Technologies. All rights reserved.</div>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="footer-social" aria-label="Social links">
+        <a class="social-link" href="https://www.linkedin.com" target="_blank" rel="noopener">LI</a>
+        <a class="social-link" href="https://twitter.com" target="_blank" rel="noopener">TW</a>
+        <a class="social-link" href="https://github.com" target="_blank" rel="noopener">GH</a>
+      </div>
+
+      <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll + tiny parallax tilt for portrait
+  (function(){
+    const reveals = document.querySelectorAll('[data-reveal]');
+    const portrait = document.getElementById('portraitInner');
+
+    function revealOnScroll(){
+      const trigger = window.innerHeight * 0.9;
+      reveals.forEach(el=>{
+        const r = el.getBoundingClientRect();
+        if(r.top < trigger) el.classList.add('visible');
+      });
+    }
+    revealOnScroll();
+    window.addEventListener('scroll', revealOnScroll, {passive:true});
+
+    // micro parallax tilt on mouse
+    if(portrait){
+      portrait.addEventListener('pointermove', e=>{
+        const r = portrait.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width/2)) / (r.width/2);
+        const dy = (e.clientY - (r.top + r.height/2)) / (r.height/2);
+        portrait.style.transform = `translateZ(8px) rotateX(${(-dy*3).toFixed(2)}deg) rotateY(${(dx*3).toFixed(2)}deg)`;
+      });
+      portrait.addEventListener('pointerleave', ()=>{ portrait.style.transform='none'; });
+    }
+  })();
+  (function(){
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const clear = document.getElementById('formClear');
+
+    function showMessage(msg, ok=true){
+      status.style.display='block';
+      status.style.color = ok ? '#0f172a' : '#b91c1c';
+      status.textContent = msg;
+      setTimeout(()=>{ status.style.display = 'none'; }, 6000);
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // simple client-side validation
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){
+        showMessage('Please complete name, email and message.', false);
+        return;
+      }
+      // fake submit experience (replace with real API call when ready)
+      showMessage('Sending message...'); 
+      setTimeout(()=>{
+        showMessage('Message sent — we will be in touch shortly.');
+        form.reset();
+      }, 900);
+    });
+
+    clear.addEventListener('click', ()=>{ form.reset(); showMessage('Form cleared', true); });
+  })();
+  // set current year
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  // subscribe button micro UX
+  (function(){
+    const btn = document.getElementById('footerSubscribeBtn');
+    const input = document.getElementById('footerEmail');
+    const status = document.getElementById('footerSubscribeStatus');
+    btn.addEventListener('click', ()=>{
+      const email = input.value.trim();
+      if(!email || !/^\S+@\S+\.\S+$/.test(email)){
+        status.style.display='block'; status.style.color='#ffb4b4'; status.textContent='Please enter a valid email';
+        setTimeout(()=>status.style.display='none',3000); return;
+      }
+      status.style.display='block'; status.style.color='#cfe7ff'; status.textContent='Subscribed — thanks!';
+      setTimeout(()=>{ status.style.display='none'; input.value=''; }, 2500);
+    });
+  })();
+    // navbar interactions
+  (function(){
+    const header = document.getElementById('siteHeader');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const underline = document.querySelector('.nav-underline');
+    const brandMark = document.querySelector('.brand-mark');
+    const cta = document.getElementById('ctaCareer');
+    const toggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeBtn = document.getElementById('navClose');
+
+    // underline follow hover and focus
+    function setUnderline(el){
+      if(!el){ underline.style.opacity = 0; return; }
+      const r = el.getBoundingClientRect();
+      const nav = el.closest('.nav-center').getBoundingClientRect();
+      underline.style.left = (r.left - nav.left) + 'px';
+      underline.style.width = r.width + 'px';
+      underline.style.opacity = 1;
+    }
+    navLinks.forEach(a=>{
+      a.addEventListener('mouseenter', ()=> setUnderline(a));
+      a.addEventListener('focus', ()=> setUnderline(a));
+      a.addEventListener('mouseleave', ()=> underline.style.opacity = 0);
+      a.addEventListener('blur', ()=> underline.style.opacity = 0);
+
+      // magnetic flag for JS-driven micro-movement
+      a.setAttribute('data-magnet','true');
+      a.addEventListener('pointermove', e=>{
+        const r = a.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width/2)) / (r.width/2);
+        a.style.transform = `translateX(${dx*6}px)`;
+      });
+      a.addEventListener('pointerleave', ()=> a.style.transform = 'none');
+    });
+
+    // scroll shrink + background glass
+    function onScroll(){
+      if(window.scrollY > 40) header.classList.add('scrolled'); else header.classList.remove('scrolled');
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+
+    // subtle logo wobble on pointer hover
+    brandMark.addEventListener('pointermove', e=>{
+      const r = brandMark.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width/2)) / (r.width/2);
+      brandMark.style.transform = `rotateY(${dx*6}deg) scale(1.01)`;
+    });
+    brandMark.addEventListener('pointerleave', ()=> brandMark.style.transform = 'none');
+
+    // CTA magnetic attraction (cursor-based)
+    cta && cta.addEventListener('pointermove', e=>{
+      const r = cta.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width/2)) / (r.width/2);
+      const dy = (e.clientY - (r.top + r.height/2)) / (r.height/2);
+      cta.style.transform = `translate(${dx*6}px, ${dy*4}px) scale(1.01)`;
+    });
+    cta && cta.addEventListener('pointerleave', ()=> cta.style.transform = 'none');
+
+    // mobile toggle
+    toggle.addEventListener('click', ()=>{
+      const open = mobileMenu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      mobileMenu.setAttribute('aria-hidden', !open);
+      if(open) document.body.style.overflow='hidden'; else document.body.style.overflow='';
+    });
+    closeBtn && closeBtn.addEventListener('click', ()=>{ mobileMenu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); mobileMenu.setAttribute('aria-hidden', true); document.body.style.overflow=''; });
+
+    // close mobile menu on link click
+    document.querySelectorAll('.mobile-list a').forEach(a=> a.addEventListener('click', ()=>{ mobileMenu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); mobileMenu.setAttribute('aria-hidden', true); document.body.style.overflow=''; }));
+
+    // keyboard: Esc to close mobile menu
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ mobileMenu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); mobileMenu.setAttribute('aria-hidden', true); document.body.style.overflow=''; }} );
+  })();
+
+</script>
+</body>
+</html>
+
